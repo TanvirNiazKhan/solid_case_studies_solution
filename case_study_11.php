@@ -28,32 +28,12 @@ class LoggerService {
     }
 }
 
-class LoggerModule {
-    private loggerType: string
-    
-    constructor(loggerType) {
-        this.loggerType = loggerType
-    }
-    
-    createLogger(): Logger {
-        if (loggerType == "cloud") return new CloudLogger()
-        if (loggerType == "custom") return new CustomLogger()
-    }
-    
-    getLoggerService(): LoggerService {
-        logger = this.createLogger()
-        return new LoggerService(logger)
-    }
-}
 
-class Main {
-    run() {
-        cloudModule = new LoggerModule("cloud")
-        loggerService = cloudModule.getLoggerService()
-        loggerService.log("message")
-        
-        customModule = new LoggerModule("custom")
-        loggerService = customModule.getLoggerService()
-        loggerService.log("message")
-    }
-}
+@Module({
+    controllers: [LoggerController],
+    providers: [
+        LoggerService,
+        { provide: 'LOGGER_PROVIDER', useClass: CloudLogger },
+        // { provide: 'LOGGER_PROVIDER', useClass: CustomLogger }
+    ]
+})
